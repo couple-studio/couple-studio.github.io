@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴근 시켜줘 | 직장인 힐링 정리 퍼즐</title>
+<meta name="description" content="같은 물건 4개를 모아 서랍을 닫으면 오늘도 칼퇴! 한 손으로 즐기는 정리 퍼즐 게임, 퇴근 시켜줘.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="퇴근 시켜줘">
+<meta property="og:description" content="같은 물건 4개를 모아 서랍을 닫으면 오늘도 칼퇴!">
+<meta property="og:url" content="https://couple-studio.github.io/">
+<meta property="og:image" content="https://couple-studio.github.io/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4cdd5">
+<link rel="canonical" href="https://couple-studio.github.io/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="fonts/jua.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="copy">
+      <img class="icon" src="img/icon.png" alt="" width="88" height="88">
+      <h1>퇴근 시켜줘</h1>
+      <p class="lead">같은 물건 4개를 모아 서랍을 닫으면<br>오늘도 칼퇴!</p>
+      <p class="soon">구글 플레이 · App Store 출시 준비 중</p>
+    </div>
+    <div class="desk">
+      <div class="drawers">
+        <div class="drawer" id="goal"><img src="img/item-0.svg" alt=""><img src="img/item-0.svg" alt=""><img src="img/item-0.svg" alt=""><span class="done" aria-hidden="true"><b>✓</b>완료!</span></div>
+        <div class="drawer"><button id="move" type="button" aria-label="커피컵을 왼쪽 서랍으로 옮기기"><img src="img/item-0.svg" alt=""></button><img src="img/item-2.svg" alt=""><img src="img/item-3.svg" alt=""></div>
+      </div>
+      <p class="hint" id="hint" aria-live="polite">맨 위 커피컵을 눌러 보세요</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="shots" aria-labelledby="s1">
+    <div class="wrap"><h2 id="s1">게임 화면</h2></div>
+    <div class="strip" tabindex="0" role="group" aria-label="게임 화면 8장, 옆으로 넘겨 보세요">
+      <img src="img/shot-1.webp" width="552" height="1200" loading="lazy" alt="같은 물건 4개를 모으는 퍼즐 화면">
+      <img src="img/shot-2.webp" width="552" height="1200" loading="lazy" alt="연속 퇴근 보상이 나온 퇴근 성공 화면">
+      <img src="img/shot-3.webp" width="552" height="1200" loading="lazy" alt="가려진 물건이 있는 부장님 야근 화면">
+      <img src="img/shot-4.webp" width="552" height="1200" loading="lazy" alt="시간 안에 끝내는 6시 칼퇴 타임어택 화면">
+      <img src="img/shot-5.webp" width="552" height="1200" loading="lazy" alt="가구를 모두 놓은 옥탑 테라스 방">
+      <img src="img/shot-6.webp" width="552" height="1200" loading="lazy" alt="대리에서 과장으로 승진한 화면">
+      <img src="img/shot-7.webp" width="552" height="1200" loading="lazy" alt="디저트 카페로 이직해 디저트를 정리하는 화면">
+      <img src="img/shot-8.webp" width="552" height="1200" loading="lazy" alt="오늘의 야근 도장을 모으는 출근부">
+    </div>
+  </section>
+
+  <section class="wrap about" aria-labelledby="s2">
+    <h2 id="s2">어떤 게임인가요?</h2>
+    <dl>
+      <div><dt>한 손으로 즐기는 정리 퍼즐</dt><dd>물건을 끌어다 놓거나 두 번 눌러서 옮겨요. 대부분의 판은 제한 시간이 없어서 출퇴근길에 천천히 즐길 수 있어요.</dd></div>
+      <div><dt>인턴에서 사장까지</dt><dd>퇴근할수록 승진하고 월급이 올라요. 사장이 되면 다른 회사로 이직해 새로운 물건을 정리해요.</dd></div>
+      <div><dt>월급으로 꾸미는 내 방</dt><dd>반지하 첫 자취방에서 강변 새 아파트까지, 방 14개를 하나씩 완성해요. 동물 친구도 찾아와요.</dd></div>
+    </dl>
+    <p class="note">무료로 즐길 수 있으며 광고가 포함되어 있어요.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>문의 <a href="mailto:couplestudio0106@gmail.com">couplestudio0106@gmail.com</a></p>
+    <p><a href="https://couple-studio.github.io/toegeun-privacy/">개인정보처리방침</a></p>
+    <p>© 2026 couple-studio</p>
+  </div>
+</footer>
+<script>
+const goal = document.getElementById('goal'), move = document.getElementById('move'), hint = document.getElementById('hint');
+move.addEventListener('click', () => {
+  if (goal.classList.contains('closed')) return;
+  goal.prepend(move.firstElementChild);
+  move.hidden = true;
+  goal.classList.add('closed');
+  hint.textContent = '쾅! 서랍 하나 정리 완료';
+});
+</script>
+</body>
+</html>
