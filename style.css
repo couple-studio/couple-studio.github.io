@@ -28,8 +28,9 @@ h1{font-size:clamp(52px,8vw,84px);line-height:1.1;margin:20px 0 14px;color:#fff;
 @keyframes shut{from{transform:translateY(-100%)}}
 h2{font-size:32px;line-height:1.3}
 .shots{padding:64px 0 28px}
-.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:24px max(24px,calc((100vw - 1040px)/2 + 24px)) 28px}
-.strip img{flex:none;display:block;width:230px;height:auto;border-radius:22px;border:3px solid var(--ink);scroll-snap-align:center}
+.strip{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:24px max(24px,calc((100vw - 1040px)/2 + 24px)) 28px}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:none;display:block;width:230px;height:auto;border-radius:22px;border:3px solid var(--ink)}
 .about{padding-top:36px;padding-bottom:72px}
 dl>div{display:grid;grid-template-columns:300px 1fr;gap:8px 32px;padding:22px 0;border-bottom:2px solid #f0e2d2}
 dt{font-size:22px;line-height:1.4}

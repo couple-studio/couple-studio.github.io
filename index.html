@@ -80,6 +80,34 @@ move.addEventListener('click', () => {
   goal.classList.add('closed');
   hint.textContent = '쾅! 서랍 하나 정리 완료';
 });
+
+// 게임 화면: 천천히 계속 흐른다. 마우스를 올리거나 손으로 넘기는 동안은 멈춘다
+const strip = document.querySelector('.strip'), shots = [...strip.children];
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (let n = 0; n < 2; n++) for (const s of shots) {
+    const c = s.cloneNode(); c.alt = ''; c.setAttribute('aria-hidden', 'true'); strip.append(c);
+  }
+  let pos = 0, last = 0, holdUntil = 0, over = false, down = false;
+  const hold = () => { holdUntil = performance.now() + 1500; };
+  strip.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; });
+  strip.addEventListener('pointerleave', () => { over = false; });
+  strip.addEventListener('touchstart', () => { down = true; }, { passive: true });
+  for (const t of ['touchend', 'touchcancel']) strip.addEventListener(t, () => { down = false; hold(); });
+  for (const t of ['wheel', 'keydown']) strip.addEventListener(t, hold, { passive: true });
+  strip.addEventListener('scroll', () => { if (Math.abs(strip.scrollLeft - pos) > 2) { pos = strip.scrollLeft; hold(); } });
+  requestAnimationFrame(function tick(now) {
+    const dt = Math.min(now - last, 50); last = now;
+    if (!over && !down && now > holdUntil && !strip.matches(':focus-visible')) {
+      const loop = strip.children[shots.length].offsetLeft - shots[0].offsetLeft;
+      pos += dt * 0.04;
+      // 세 묶음 중 가운데에서만 돌아서 양옆이 늘 채워져 있다
+      if (pos < loop) pos += loop;
+      if (pos >= loop * 2) pos -= loop;
+      strip.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  });
+}
 </script>
 </body>
 </html>
